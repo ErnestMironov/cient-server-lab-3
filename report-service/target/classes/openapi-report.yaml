@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: UserEvent Writer API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8084
+    description: Report Service
+
+paths:
+  /events:
+    post:
+      description: Write user events to ClickHouse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/UserEvent'
+      responses:
+        '201':
+          description: Events successfully written
+          content:
+            application/json:
+              schema:
+                type: object
+
+components:
+  schemas:
+    UserEvent:
+      type: object
+      properties:
+        eventType:
+          type: string
+        eventTime:
+          type: string
+          format: date-time
+

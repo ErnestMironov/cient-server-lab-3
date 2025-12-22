@@ -1,0 +1,7 @@
+ru/mironov/report/model/UserEvent.class
+ru/mironov/reportservice/ReportServiceApplication.class
+ru/mironov/reportservice/service/UserEventService.class
+ru/mironov/report/api/ApiUtil.class
+ru/mironov/reportservice/config/ClickHouseConfig.class
+ru/mironov/report/api/DefaultApi.class
+ru/mironov/reportservice/controller/UserEventController.class
