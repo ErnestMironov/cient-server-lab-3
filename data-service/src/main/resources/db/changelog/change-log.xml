@@ -4,8 +4,8 @@
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
-  <changeSet id="3" author="mironov">
-    <createTable tableName="UserEvent" remarks="Table for user events">
+  <changeSet id="4" author="mironov">
+    <createTable tableName="user_event" remarks="Table for user events">
       <column name="id" type="bigserial" remarks="ID">
         <constraints primaryKey="true" nullable="false" />
       </column>
@@ -16,12 +16,25 @@
         <constraints nullable="false" />
       </column>
     </createTable>
-    <createIndex indexName="idx_userevent_time" tableName="UserEvent">
-      <column name="event_time" />
-    </createIndex>
-    <createIndex indexName="idx_userevent_type" tableName="UserEvent">
-      <column name="event_type" />
-    </createIndex>
+  </changeSet>
+
+  <changeSet id="5" author="mironov">
+    <sql> CREATE INDEX IF NOT EXISTS idx_userevent_time ON user_event(event_time); </sql>
+  </changeSet>
+
+  <changeSet id="6" author="mironov">
+    <sql> CREATE INDEX IF NOT EXISTS idx_userevent_type ON user_event(event_type); </sql>
+  </changeSet>
+
+  <changeSet id="8" author="mironov">
+    <preConditions onFail="MARK_RAN">
+      <sqlCheck expectedResult="0"> SELECT COUNT(*) FROM user_event </sqlCheck>
+    </preConditions>
+    <sql> INSERT INTO user_event (event_type, event_time) VALUES ('login', date_trunc('second',
+      NOW() - INTERVAL '2 hours')), ('logout', date_trunc('second', NOW() - INTERVAL '1 hour')),
+      ('purchase', date_trunc('second', NOW() - INTERVAL '30 minutes')), ('view_page',
+      date_trunc('second', NOW() - INTERVAL '15 minutes')), ('add_to_cart', date_trunc('second',
+      NOW() - INTERVAL '10 minutes')); </sql>
   </changeSet>
 
 </databaseChangeLog>

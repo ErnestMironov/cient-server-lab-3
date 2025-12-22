@@ -21,13 +21,35 @@ import jakarta.annotation.Generated;
  * UserEvent
  */
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-12-22T17:22:04.584375+03:00[Europe/Moscow]", comments = "Generator version: 7.15.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-12-22T20:50:50.823917+03:00[Europe/Moscow]", comments = "Generator version: 7.15.0")
 public class UserEvent {
+
+  private @Nullable Long id;
 
   private @Nullable String eventType;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
   private @Nullable OffsetDateTime eventTime;
+
+  public UserEvent id(@Nullable Long id) {
+    this.id = id;
+    return this;
+  }
+
+  /**
+   * Get id
+   * @return id
+   */
+  
+  @Schema(name = "id", requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+  @JsonProperty("id")
+  public @Nullable Long getId() {
+    return id;
+  }
+
+  public void setId(@Nullable Long id) {
+    this.id = id;
+  }
 
   public UserEvent eventType(@Nullable String eventType) {
     this.eventType = eventType;
@@ -78,19 +100,21 @@ public class UserEvent {
       return false;
     }
     UserEvent userEvent = (UserEvent) o;
-    return Objects.equals(this.eventType, userEvent.eventType) &&
+    return Objects.equals(this.id, userEvent.id) &&
+        Objects.equals(this.eventType, userEvent.eventType) &&
         Objects.equals(this.eventTime, userEvent.eventTime);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(eventType, eventTime);
+    return Objects.hash(id, eventType, eventTime);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UserEvent {\n");
+    sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    eventType: ").append(toIndentedString(eventType)).append("\n");
     sb.append("    eventTime: ").append(toIndentedString(eventTime)).append("\n");
     sb.append("}");

@@ -21,6 +21,7 @@ public class UserEventController implements DefaultApi {
         List<ru.mironov.data.model.UserEvent> events = userEventRepository.findAll().stream()
                 .map(entity -> {
                     ru.mironov.data.model.UserEvent dto = new ru.mironov.data.model.UserEvent();
+                    dto.setId(entity.getId());
                     dto.setEventType(entity.getEventType());
                     dto.setEventTime(entity.getEventTime());
                     return dto;

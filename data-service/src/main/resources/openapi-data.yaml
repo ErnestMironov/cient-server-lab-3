@@ -24,6 +24,9 @@ components:
     UserEvent:
       type: object
       properties:
+        id:
+          type: integer
+          format: int64
         eventType:
           type: string
         eventTime:

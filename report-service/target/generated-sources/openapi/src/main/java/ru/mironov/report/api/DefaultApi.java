@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 import jakarta.annotation.Generated;
 
-@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-12-22T17:22:04.584375+03:00[Europe/Moscow]", comments = "Generator version: 7.15.0")
+@Generated(value = "org.openapitools.codegen.languages.SpringCodegen", date = "2025-12-22T20:50:50.823917+03:00[Europe/Moscow]", comments = "Generator version: 7.15.0")
 @Validated
 @Tag(name = "Default", description = "the Default API")
 public interface DefaultApi {
